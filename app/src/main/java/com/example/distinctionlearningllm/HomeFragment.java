@@ -8,6 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -25,7 +26,7 @@ public class HomeFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
+        //Inflate the view
         View view = inflater.inflate(R.layout.fragment_home, container, false);
 
         //Get the database
@@ -34,12 +35,22 @@ public class HomeFragment extends Fragment {
         //Get the shared preferences for this session
         SharedPreferences sharedPreferences = requireContext().getSharedPreferences("session", Context.MODE_PRIVATE);
 
+        //Get the current user, set the welcome and profile text
+        String user = sharedPreferences.getString("current_user", "user");
         TextView welcomeText = view.findViewById(R.id.welcomeTextView);
-        welcomeText.setText("Welcome, " + sharedPreferences.getString("current_user", "user") + "!");
+        welcomeText.setText("Welcome, " + user + "!");
+        TextView profileText = view.findViewById(R.id.profileTextView);
+        profileText.setText(user);
 
+        //Set the profile icon to take them to their profile
+        ImageView profileButton = view.findViewById(R.id.profileIcon);
+        profileButton.setOnClickListener(v -> {
+                    getParentFragmentManager().beginTransaction().replace(R.id.fragmentContainerView, new ProfilePage()).addToBackStack(null).commit();
+                });
+
+        //Set the logout button, wipe the preferences for safety too
         Button logOutButton = view.findViewById(R.id.logOutButton);
         logOutButton.setOnClickListener(v -> {
-
             sharedPreferences.edit().remove("current_user").apply();
             sharedPreferences.edit().remove("current_video").apply();
             getParentFragmentManager().beginTransaction().replace(R.id.fragmentContainerView, new loginFragment()).commit();

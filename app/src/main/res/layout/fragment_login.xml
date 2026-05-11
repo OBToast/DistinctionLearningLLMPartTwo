@@ -54,6 +54,17 @@
             app:layout_constraintTop_toBottomOf="@+id/textView7">
 
             <EditText
+                android:id="@+id/usernameEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@android:color/white"
+                android:ems="10"
+                android:hint="Username"
+                android:inputType="text"
+                android:padding="12dp" />
+
+            <EditText
                 android:id="@+id/passwordEditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -63,17 +74,6 @@
                 android:layout_marginBottom="12dp"
                 android:background="@android:color/white"
                 android:inputType="textPassword"
-                android:padding="12dp" />
-
-            <EditText
-                android:id="@+id/usernameEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ems="10"
-                android:background="@android:color/white"
-                android:hint="Username"
-                android:inputType="text"
-                android:layout_marginBottom="12dp"
                 android:padding="12dp" />
 
             <Button

@@ -39,7 +39,7 @@ public class ResultsFragment extends Fragment {
         );
 
         //Bind the home button
-        Button home = view.findViewById(R.id.homeButton);
+        Button home = view.findViewById(R.id.backButton);
         home.setOnClickListener(v ->
         {
             getParentFragmentManager().beginTransaction().replace(R.id.fragmentContainerView, new HomeFragment()).addToBackStack(null).commit();

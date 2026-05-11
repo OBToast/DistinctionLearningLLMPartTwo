@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.room.Room;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -160,6 +161,30 @@ public class QuestionFragment extends Fragment {
             Bundle bundle = new Bundle();
             bundle.putSerializable("questions", new ArrayList<>(questions));
             bundle.putIntegerArrayList("answers", new ArrayList<>(submittedAnswersIndices));
+
+            AppDatabase db = Room.databaseBuilder(getContext(), AppDatabase.class, "account-database").allowMainThreadQueries().build();
+            SharedPreferences sharedPreferences = requireContext().getSharedPreferences("session", Context.MODE_PRIVATE);
+            String user = sharedPreferences.getString("current_user", "user");
+
+            int totalQuestions = questions.size();
+            int correctAnswers = 0;
+
+            for (int index = 0; index < questions.size(); index++) {
+                Question question = questions.get(index);
+
+                int selectedAnswer = submittedAnswersIndices.get(index);
+
+                if (selectedAnswer == question.answerIndex) {
+                    correctAnswers++;
+                }
+                HistoryClass history = new HistoryClass(user,question.body,question.answerZero,question.answerOne,question.answerTwo,question.answerThree,question.answerIndex,selectedAnswer);
+                db.historyDao().insert(history);
+            }
+
+            db.accountDao().updateCorrectQuestions(user,correctAnswers+db.accountDao().getCorrectQuestions(user));
+            db.accountDao().updateTotalQuestions(user, totalQuestions+ db.accountDao().getTotalQuestions(user));
+
+
 
             //Go to the results fragment with this bundle
             ResultsFragment fragment = new ResultsFragment();

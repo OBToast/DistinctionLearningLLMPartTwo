@@ -7,7 +7,7 @@
     android:padding="12dp">
 
     <TextView
-        android:id="@+id/questionText"
+        android:id="@+id/questionTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Question"
@@ -16,7 +16,7 @@
         android:textStyle="bold" />
 
     <TextView
-        android:id="@+id/userAnswerText"
+        android:id="@+id/answerTextView1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Your answer"

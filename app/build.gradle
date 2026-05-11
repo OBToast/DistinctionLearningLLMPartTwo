@@ -20,6 +20,10 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    buildFeatures {
+        viewBinding true
+    }
+
     buildTypes {
         release {
             minifyEnabled false
@@ -33,6 +37,9 @@ android {
 }
 
 dependencies {
+    //Google pay
+    implementation "com.google.android.gms:play-services-wallet:19.3.0"
+
     implementation libs.appcompat
     implementation libs.material
     implementation libs.activity

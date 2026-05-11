@@ -32,8 +32,8 @@ public class ResultsAdapter extends RecyclerView.Adapter<ResultsAdapter.ViewHold
         Button explainButton;
         public ViewHolder(View view) {
             super(view);
-            question = view.findViewById(R.id.questionText);
-            userAnswer = view.findViewById(R.id.userAnswerText);
+            question = view.findViewById(R.id.questionTextView);
+            userAnswer = view.findViewById(R.id.answerTextView1);
             correctAnswer = view.findViewById(R.id.correctAnswerText);
             explainButton = view.findViewById(R.id.explainButton);
 
